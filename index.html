@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Elijah Mark Kabonge: websites, design and small tools</title>
+<meta name="description" content="Elijah Mark Kabonge designs and builds websites, and makes small tools that take over boring jobs.">
+<meta property="og:title" content="Elijah Mark Kabonge">
+<meta property="og:description" content="Websites, design and small tools.">
+<meta property="og:image" content="https://elimaka.github.io/images/share.jpg">
+<meta property="og:url" content="https://elimaka.github.io/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#150d24">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%23291c42'/><path d='M10 7h13v4h-8v3h7v4h-7v3h8v4H10z' fill='%23f3ecfc'/></svg>">
+<link rel="preload" href="fonts/Gloock-Regular.ttf" as="font" type="font/ttf" crossorigin>
+<style>
+@font-face { font-family: Gloock; src: url(fonts/Gloock-Regular.ttf); font-display: swap }
+@font-face { font-family: "National Park"; src: url(fonts/NationalPark-Regular.ttf); font-display: swap }
+@font-face { font-family: "National Park"; src: url(fonts/NationalPark-Bold.ttf); font-weight: 700; font-display: swap }
+
+:root {
+  color-scheme: dark;
+  --wall: #150d24; --pane: #1a112b; --raised: #211636; --lifted: #291c42;
+  --line: #7d55b0; --soft-line: #46306a; --accent: #a678e0;
+  --text: #f3ecfc; --second: #d3c6e6; --muted: #b0a0c8;
+  --edge: clamp(1.25rem, 5vw, 4.5rem);
+}
+* { box-sizing: border-box; margin: 0 }
+html { scroll-behavior: smooth; background: var(--wall) }
+body { font: 1.125rem/1.6 "National Park", "Segoe UI", sans-serif; color: var(--second); overflow-x: clip }
+img { display: block; max-width: 100% }
+a { color: var(--text); text-underline-offset: .25em; text-decoration-color: var(--line) }
+a:hover { text-decoration-color: currentColor }
+:focus-visible { outline: 3px solid var(--text); outline-offset: 3px; border-radius: 4px }
+h2, h3 { color: var(--text); font-family: Gloock, Georgia, serif; font-weight: 400; text-wrap: balance }
+h2 { font-size: clamp(2.4rem, 5.6vw, 4.5rem); line-height: 1.02; letter-spacing: -.015em }
+h3 { font-size: 1.6rem; line-height: 1.2 }
+p { max-width: 62ch; text-wrap: pretty }
+.skip { position: absolute; left: 1rem; top: -5rem; background: var(--text); color: var(--wall); padding: .6rem 1rem; z-index: 9 }
+.skip:focus { top: 1rem }
+
+/* The wall stays still while the page moves over it. */
+.wall { position: fixed; inset: 0; height: 100lvh; z-index: -1; background: var(--wall) url(images/wall.webp) 62% 50% / cover }
+
+.button { display: inline-block; font: 700 1.0625rem/1 "National Park", sans-serif; padding: 1rem 1.5rem; border: 2px solid var(--accent); border-radius: 6px; background: none; color: var(--text); text-decoration: none; cursor: pointer; overflow-wrap: anywhere; transition: background .15s, transform .15s }
+.button:hover { background: var(--lifted) }
+.button:active { transform: scale(.97) }
+.button.main { background: var(--accent); color: #130c20 }
+.button.main:hover { background: #bd97ec; border-color: #bd97ec }
+
+/* Opening: the name is part of the wall, with a flower growing behind it. */
+.opening { position: relative; overflow-x: clip; min-height: 100svh; display: flex; flex-direction: column; justify-content: center; padding: 2rem var(--edge) 3rem;
+  background: radial-gradient(ellipse 75% 80% at 28% 50%, rgb(21 13 36 / .93) 40%, rgb(21 13 36 / .35) 100%) }
+.name { position: relative; width: fit-content; --size: min(17.5vw, 28svh - 3rem, 15rem); font: 400 var(--size)/.94 Gloock, Georgia, serif; letter-spacing: -.02em }
+.name span { position: relative; display: block; padding-bottom: .24em; margin-bottom: -.18em; color: transparent; -webkit-background-clip: text; background-clip: text;
+  background-image: linear-gradient(#f3ecfc 42%, rgb(243 236 252 / 0) 88%), repeating-linear-gradient(172deg, #e4d3fa 0 2px, #6b4799 2px 4px) }
+.name img { position: absolute; width: calc(var(--size) * 2.75); height: auto; max-width: none; left: calc(var(--size) * 2.3); top: calc(var(--size) * -.08); pointer-events: none; animation: bloom 1.1s cubic-bezier(.2, .8, .2, 1) both }
+@keyframes bloom { from { opacity: 0; transform: rotate(-24deg) scale(.55) } }
+.opening p { position: relative; margin-top: 1.75rem; font-size: clamp(1.2rem, 2vw, 1.5rem); line-height: 1.45; max-width: 36ch; color: var(--text) }
+.actions { position: relative; display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1.75rem }
+
+/* Reading panes, so the pattern never sits behind text. */
+.pane { width: min(100% - 2 * clamp(.75rem, 5vw, 5rem), 80rem); margin: 0 auto clamp(6rem, 16vw, 13rem); padding: clamp(2rem, 6vw, 5.5rem) clamp(1.25rem, 6vw, 5.5rem); background: rgb(26 17 43 / .975); border: 1px solid var(--soft-line); border-radius: 14px; scroll-margin-top: 2rem }
+
+/* Shop */
+.shop-top { display: grid; grid-template-columns: 1.1fr 1fr; gap: 1.5rem 4rem; align-items: end }
+.shots { position: relative; margin: clamp(2rem, 5vw, 4rem) 0 clamp(2.5rem, 5vw, 4rem); padding-right: 17% }
+.shots img { border-radius: 8px; border: 1px solid var(--line); height: auto }
+.shots .computer { width: 100% }
+.shots .phone { position: absolute; width: 22%; right: 0; bottom: -7%; border-radius: 18px; border: 6px solid #0c0715; outline: 1px solid var(--line) }
+.facts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem 3rem; padding: 0; list-style: none; max-width: 86% }
+.facts strong { display: block; color: var(--text); font-size: 1.2rem }
+
+/* Sorter */
+.sorter-top { display: grid; grid-template-columns: 1.1fr 1fr; gap: 1.5rem 4rem; align-items: end }
+.demo { margin-top: 3rem; display: grid; grid-template-columns: 1fr 1.25fr; gap: 1.25rem; align-items: stretch }
+.box { background: var(--raised); border-radius: 10px; padding: 1.25rem }
+.box h3 { font: 700 1.05rem/1.3 "National Park", sans-serif }
+.downloads { display: flex; flex-direction: column }
+.bar { display: flex; align-items: center; justify-content: space-between; gap: 1rem }
+.bar .button { padding: .85rem 1.1rem }
+.heap { flex: 1; padding: 1.25rem 0; list-style: none; display: flex; flex-wrap: wrap; align-content: center; justify-content: center; gap: .55rem .3rem }
+.file { background: var(--text); color: #1d1330; font-size: 1rem; line-height: 1.3; padding: .5rem .75rem; border-radius: 3px; overflow-wrap: anywhere }
+.heap .file { rotate: var(--tilt); box-shadow: 0 3px 10px rgb(8 4 16 / .5) }
+.folders { list-style: none; padding: 0; display: grid; gap: .6rem }
+.folder { display: grid; grid-template-columns: 8.5rem 1fr; gap: .5rem 1rem; align-items: center; min-height: 4.6rem; padding: .7rem 1.1rem }
+.folder ul { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: .4rem }
+.status { min-height: 3.2em; margin-top: 1.25rem; color: var(--text) }
+
+/* Work with me */
+.offers { margin: clamp(2rem, 4vw, 3rem) 0 0; border-top: 1px solid var(--soft-line) }
+.offers > div { display: grid; grid-template-columns: 1fr 1.6fr; gap: .5rem 4rem; padding: 1.75rem 0; border-bottom: 1px solid var(--soft-line) }
+.offers dt { font: 400 1.6rem/1.2 Gloock, Georgia, serif; color: var(--text) }
+.offers dd { max-width: 60ch }
+.about { margin-top: 2.5rem }
+
+.contact { text-align: center; padding: clamp(5rem, 14vw, 10rem) var(--edge); background: radial-gradient(ellipse 60% 60% at 50% 50%, rgb(21 13 36 / .96) 45%, rgb(21 13 36 / .25) 100%) }
+.contact p { margin: 1.25rem auto 2rem; color: var(--text); font-size: 1.25rem }
+.address { display: block; margin-top: 1.25rem; color: var(--text); overflow-wrap: anywhere }
+.missing { display: inline-block; border: 2px dashed var(--accent); border-radius: 6px; padding: 1rem 1.5rem; color: var(--text) }
+footer { padding: 1.5rem var(--edge); background: var(--wall); display: flex; flex-wrap: wrap; justify-content: space-between; gap: .5rem 2rem }
+
+@media (max-width: 800px) {
+  body { font-size: 1.0625rem }
+  .opening { justify-content: flex-end; padding-bottom: 2.5rem; background: linear-gradient(rgb(21 13 36 / .25), rgb(21 13 36 / .9) 48%) }
+  .name { --size: min(21vw, 19svh) }
+  .name img { width: calc(var(--size) * 2.7); left: calc(var(--size) * 1.85); top: calc(var(--size) * -.55) }
+  .shop-top, .sorter-top, .demo, .facts, .offers > div { grid-template-columns: 1fr }
+  .facts { max-width: none; gap: 1.5rem }
+  .shots { padding: 0 0 94% }
+  .shots .phone { width: 52%; bottom: 0; right: 24% }
+  .heap:empty { display: none }
+  .folder { grid-template-columns: 6.2rem 1fr; padding: .7rem .9rem }
+  .button { text-align: center }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto }
+  *, .name img { animation: none; transition: none }
+}
+@media (forced-colors: active) { .name span { color: CanvasText } }
+</style>
+</head>
+<body id="top">
+<a class="skip" href="#work">Skip to my work</a>
+<div class="wall" aria-hidden="true"></div>
+
+<header class="opening">
+  <h1 class="name"><img src="images/bloom.webp" width="1400" height="1400" alt=""><span>Elijah </span><span>Mark </span><span>Kabonge</span></h1>
+  <p>I design and build websites, and make small tools that take over boring jobs.</p>
+  <div class="actions"><a class="button main" href="#work">See my work</a><a class="button" href="#contact">Contact me</a></div>
+</header>
+
+<main id="work">
+  <section class="pane" aria-labelledby="shop">
+    <div class="shop-top">
+      <h2 id="shop">Secret Passions, an online shop</h2>
+      <p>A shop in Kampala needed a website its customers could order from. I designed and built it, and it’s now getting ready to open.</p>
+    </div>
+    <div class="shots">
+      <img class="computer" src="images/shop-computer.webp" width="1800" height="1125" alt="The shop’s main page on a computer: a dark berry panel beside photos for Baby, Beauty, Home, Main Shop and Health &amp; Wellness." loading="lazy">
+      <img class="phone" src="images/shop-phone.webp" width="640" height="1385" alt="Pyjamas in the shop on a phone, with a photo, the price and buttons to choose a size." loading="lazy">
+    </div>
+    <ul class="facts">
+      <li><strong>Easy to shop</strong> Five departments, search, a wishlist and a cart. Clothes ask for a size before they go in.</li>
+      <li><strong>Made for how they sell</strong> Customers order online, collect in store, and pay with cash or Mobile Money.</li>
+      <li><strong>Staff have their own side</strong> The shop’s team can sign in to a separate panel to see the orders that come in.</li>
+    </ul>
+  </section>
+
+  <section class="pane" aria-labelledby="sorter">
+    <div class="sorter-top">
+      <h2 id="sorter">Downloads Sorter</h2>
+      <p>My Downloads folder was a mess, so I made a tool that tidies it every 10 minutes. It sorted 295 files the first day. It never deletes anything, and every move can be undone. Try a small version below.</p>
+    </div>
+    <div class="demo">
+      <div class="box downloads">
+        <div class="bar"><h3 id="heap-title">Downloads</h3><button class="button main" type="button" id="sort">Sort the files</button></div>
+        <ul class="heap" aria-labelledby="heap-title"></ul>
+      </div>
+      <ul class="folders"></ul>
+    </div>
+    <p class="status" role="status"></p>
+  </section>
+
+  <section class="pane" aria-labelledby="offers">
+    <h2 id="offers">What I can make for you</h2>
+    <dl class="offers">
+      <div><dt>A website</dt><dd>One page or a whole shop, made to work as well on a phone as on a computer.</dd></div>
+      <div><dt>A new look</dt><dd>Colours, lettering, layout and pictures that suit your business, for a new site or one you already have.</dd></div>
+      <div><dt>A small tool</dt><dd>Something that does a repeated job on your computer for you, like the sorter above.</dd></div>
+    </dl>
+    <p class="about">I’m Elijah. I decide how things should look and work, and I build them with the help of AI tools. You see each version and tell me what to change until it’s right.</p>
+  </section>
+<section class="contact" id="contact" aria-labelledby="contact-title">
+  <h2 id="contact-title">Tell me what you need</h2>
+  <p>Say what it’s for and when you need it.</p>
+  <div id="email"></div>
+</section>
+</main>
+<footer><span>Elijah Mark Kabonge</span><a href="#top">Back to the top</a></footer>
+
+<script>
+const EMAIL = 'elijahmarkkabonge@gmail.com'
+
+document.querySelector('#email').innerHTML = EMAIL
+  ? `<a class="button main" href="mailto:${EMAIL}">Email me</a><span class="address">${EMAIL}</span>`
+  : '<span class="missing">The contact email goes here</span>'
+
+// Demo of the sorter: [file, folder, tilt]
+const files = [
+  ['physics homework.pdf', 'School', -5],
+  ['IMG_2041.jpg', 'Images', 4],
+  ['setup (1).exe', 'Applications', -2],
+  ['physics and spanish.pdf', 'Documents', 3],
+  ['song final FINAL.mp3', 'Music', -4],
+  ['spanish notes.docx', 'School', 6],
+  ['Screenshot 88.png', 'Images', -3],
+  ['receipt.pdf', 'Documents', 5],
+]
+const heap = document.querySelector('.heap'), button = document.querySelector('#sort'), status = document.querySelector('.status')
+document.querySelector('.folders').innerHTML = [...new Set(['School', ...files.map(f => f[1])])]
+  .map(name => `<li class="box folder"><h3>${name}</h3><ul data-folder="${name}" aria-label="${name}"></ul></li>`).join('')
+const slips = files.map(([name, folder, tilt]) => {
+  const li = document.createElement('li')
+  li.className = 'file'
+  li.textContent = name
+  li.style.setProperty('--tilt', tilt + 'deg')
+  heap.append(li)
+  return { li, folder }
+})
+const still = matchMedia('(prefers-reduced-motion: reduce)')
+let sorted = false
+button.addEventListener('click', () => {
+  sorted = !sorted
+  const before = slips.map(s => s.li.getBoundingClientRect())
+  for (const { li } of slips) li.getAnimations().forEach(a => a.cancel())
+  for (const { li, folder } of slips) (sorted ? document.querySelector(`[data-folder="${folder}"]`) : heap).append(li)
+  if (!still.matches) slips.forEach(({ li }, i) => {
+    const now = li.getBoundingClientRect()
+    li.animate([{ translate: `${before[i].x - now.x}px ${before[i].y - now.y}px` }, { translate: '0px 0px' }],
+      { duration: 480, delay: i * 55, easing: 'cubic-bezier(.2, .8, .2, 1)', fill: 'backwards' })
+  })
+  button.textContent = sorted ? 'Put them back' : 'Sort the files'
+  status.textContent = sorted
+    ? 'Sorted 8 files into 5 folders. “physics and spanish.pdf” names two subjects, so it went to Documents instead of being guessed.'
+    : 'Every file is back where it was.'
+})
+</script>
+</body>
+</html>
