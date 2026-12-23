@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Elijah Mark Kabonge: websites, design and small tools</title>
+<meta name="claude:search" content="Portfolio website of Elijah Mark Kabonge, who makes websites, design and small tools. Shows the Secret Passions online shop, a Downloads Sorter demo you can press, what is on offer and an email button. Dark purple with engraved flowers. Also called a personal site or work showcase.">
 <meta name="description" content="Elijah Mark Kabonge designs and builds websites, and makes small tools that take over boring jobs.">
 <meta property="og:title" content="Elijah Mark Kabonge">
 <meta property="og:description" content="Websites, design and small tools.">
@@ -87,6 +88,15 @@ p { max-width: 62ch; text-wrap: pretty }
 .folder ul { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: .4rem }
 .status { min-height: 3.2em; margin-top: 1.25rem; color: var(--text) }
 
+/* Smaller projects, one article each. The block to paste is in the README. */
+.more { display: grid; gap: clamp(3rem, 7vw, 5.5rem) }
+.more article { display: grid; grid-template-columns: 1.35fr 1fr; gap: 1.5rem clamp(2rem, 5vw, 4.5rem); align-items: center }
+.more article:nth-of-type(even) { grid-template-columns: 1fr 1.35fr }
+.more article:nth-of-type(even) img { order: 1 }
+.more img { width: 100%; height: auto; border-radius: 8px; border: 1px solid var(--line) }
+.more h3 { font-size: clamp(1.6rem, 3vw, 2.3rem); margin-bottom: .75rem }
+.more p + p { margin-top: 1rem }
+
 /* Work with me */
 .offers { margin: clamp(2rem, 4vw, 3rem) 0 0; border-top: 1px solid var(--soft-line) }
 .offers > div { display: grid; grid-template-columns: 1fr 1.6fr; gap: .5rem 4rem; padding: 1.75rem 0; border-bottom: 1px solid var(--soft-line) }
@@ -105,12 +115,14 @@ footer { padding: 1.5rem var(--edge); background: var(--wall); display: flex; fl
   .opening { justify-content: flex-end; padding-bottom: 2.5rem; background: linear-gradient(rgb(21 13 36 / .25), rgb(21 13 36 / .9) 48%) }
   .name { --size: min(21vw, 19svh) }
   .name img { width: calc(var(--size) * 2.7); left: calc(var(--size) * 1.85); top: calc(var(--size) * -.55) }
-  .shop-top, .sorter-top, .demo, .facts, .offers > div { grid-template-columns: 1fr }
+  .shop-top, .sorter-top, .demo, .more article, .facts, .offers > div { grid-template-columns: 1fr }
   .facts { max-width: none; gap: 1.5rem }
   .shots { padding: 0 0 94% }
   .shots .phone { width: 52%; bottom: 0; right: 24% }
   .heap:empty { display: none }
   .folder { grid-template-columns: 6.2rem 1fr; padding: .7rem .9rem }
+  .more article:nth-of-type(even) { grid-template-columns: 1fr }
+  .more article:nth-of-type(even) img { order: 0 }
   .button { text-align: center }
 }
 @media (prefers-reduced-motion: reduce) {
